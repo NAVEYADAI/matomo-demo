@@ -15,6 +15,9 @@
     "docs:approve": "npm run docs:approve -w @your-org/analytics"
   },
   "devDependencies": {
-    "concurrently": "^9"
+    "concurrently": "9.2.5"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

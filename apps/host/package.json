@@ -2,7 +2,18 @@
   "name": "host",
   "private": true,
   "type": "module",
-  "scripts": { "build": "vite build", "preview": "vite preview --port 5173 --strictPort" },
-  "dependencies": { "@your-org/analytics": "*", "react": "^19", "react-dom": "^19" },
-  "devDependencies": { "vite": "^6", "@vitejs/plugin-react": "^4", "@module-federation/vite": "^1" }
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 5173 --strictPort"
+  },
+  "dependencies": {
+    "@your-org/analytics": "*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "6.4.6",
+    "@vitejs/plugin-react": "4.7.0",
+    "@module-federation/vite": "1.25.2"
+  }
 }

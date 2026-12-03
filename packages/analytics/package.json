@@ -23,11 +23,11 @@
     "react": ">=17"
   },
   "devDependencies": {
-    "@types/react": "^19",
-    "jsdom": "~26.1.0",
-    "react": "^19",
-    "typescript": "^5",
-    "vite": "^6",
-    "vitest": "~4.1.12"
+    "@types/react": "19.3.3",
+    "jsdom": "26.1.0",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
   }
 }
