@@ -1,0 +1,13 @@
+{
+  "name": "matomo-demo",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "matomo:up": "docker compose up -d",
+    "matomo:down": "docker compose down",
+    "build:lib": "npm run build -w @your-org/analytics",
+    "build": "npm run build:lib && npm run build -w remote && npm run build -w host",
+    "start": "npm run build && concurrently -n remote,host \"npm run preview -w remote\" \"npm run preview -w host\""
+  },
+  "devDependencies": { "concurrently": "^9" }
+}

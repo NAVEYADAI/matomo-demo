@@ -1,0 +1,37 @@
+# דוגמה חיה: שני instances של Matomo עם module federation
+
+| תיקייה | מה זה | כתובת |
+|---|---|---|
+| packages/analytics | הספרייה | |
+| apps/host | אפליקציה מארחת, site 1 | http://localhost:5173 |
+| apps/remote | מודול מיוצא, site 2 | http://localhost:5174 |
+| docker-compose.yml | Matomo 4.16.0 + MariaDB | http://localhost:8080 |
+
+נדרש: Docker, Node 20+. הסיסמאות ב-docker-compose מיועדות לפיתוח מקומי בלבד.
+
+## 1. Matomo
+    npm run matomo:up
+
+לפתוח http://localhost:8080 ולעבור את אשף ההתקנה (פעם אחת):
+- פרטי ה-DB כבר ממולאים.
+- ליצור משתמש admin.
+- באתר הראשון: שם `host`, כתובת `http://localhost:5173` (יקבל id 1).
+
+אחרי הכניסה: Administration > Websites > Manage > Add a new website:
+שם `remote`, כתובת `http://localhost:5174` (יקבל id 2).
+
+## 2. האפליקציות
+    npm install
+    npm start
+
+לפתוח http://localhost:5173 וללחוץ על שני הכפתורים.
+
+## 3. בדיקה
+- DevTools > Network, סינון `matomo.php`: המארח שולח `idsite=1`, המודול `idsite=2`.
+- ב-Matomo: Visitors > Visits Log, ולהחליף בין שני האתרים.
+- חוסמי פרסומות עלולים לחסום את הבקשות.
+
+אחרי שינוי בקוד: לעצור ולהריץ שוב `npm start`.
+
+## איפוס
+    docker compose down -v
