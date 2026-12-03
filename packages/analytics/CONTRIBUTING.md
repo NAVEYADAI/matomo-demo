@@ -3,7 +3,7 @@
 ## יכולת חדשה
 1. לנסות קודם בלי שחרור גרסה: `analytics.withTracker((t) => t.trackGoal(1))`
 2. אם כמה צוותים צריכים אותה: להוסיף method טיפוסית ל-`Analytics` ול-`createAnalytics` ב-`src/tracker.ts`.
-3. לעדכן README, להריץ `npm run build`, ולפתוח PR.
+3. להוסיף בדיקה ב-`test/` (כולל `parity.test.ts`), לעדכן את `docs/GUIDE.md`, להריץ `npm run docs:approve`, `npm test` ו-`npm run build`, ולפתוח PR.
 
 ## כללים
 - לא משתמשים ב-`window._paq`.

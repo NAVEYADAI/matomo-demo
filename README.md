@@ -20,11 +20,15 @@
 אחרי הכניסה: Administration > Websites > Manage > Add a new website:
 שם `remote`, כתובת `http://localhost:5174` (יקבל id 2).
 
+להוסיף את `localhost:8080` ל-`trusted_hosts` (פעם אחת, אחרי האשף):
+
+    docker compose exec matomo sed -i '/^\[General\]/a trusted_hosts[] = "localhost:8080"' config/config.ini.php
+
 ## 2. האפליקציות
     npm install
     npm start
 
-לפתוח http://localhost:5173 וללחוץ על שני הכפתורים.
+לפתוח http://localhost:5173 וללחוץ על הכפתורים.
 
 ## 3. בדיקה
 - DevTools > Network, סינון `matomo.php`: המארח שולח `idsite=1`, המודול `idsite=2`.
@@ -32,6 +36,11 @@
 - חוסמי פרסומות עלולים לחסום את הבקשות.
 
 אחרי שינוי בקוד: לעצור ולהריץ שוב `npm start`.
+
+## בדיקות אוטומטיות
+    npm test
+
+נדרש Node בגרסה 22.22.2 ומעלה בסדרה 22, 24.15 ומעלה, או 26 (דרישה של vitest ו-jsdom).
 
 ## איפוס
     docker compose down -v

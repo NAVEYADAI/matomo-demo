@@ -14,10 +14,23 @@
 - `docker-compose.yml`: Matomo 4.16.0 + MariaDB (פורט 8080).
 - הרצה: ראו `README.md`.
 
-## מצב
-- נבדק בסביבת ענן: build, טעינת המודול, ושליחה ל-idsite הנכון עם `matomo.js` 4.16.0 מול שרת מדומה.
-- לא נבדק: docker-compose, אשף ההתקנה של Matomo, נתונים בדשבורד.
-- רעיונות להמשך: CI, פרסום ל-registry פנימי, בדיקה אוטומטית לבידוד instances.
+## מצב (3.12.2026)
+- Matomo 4.16.0 רץ מקומית ב-Docker. האשף הושלם ויש שני אתרים: `host` (id 1), `remote` (id 2).
+- נדרשה הוספת `localhost:8080` ל-`trusted_hosts` ב-`config/config.ini.php` שבתוך הקונטיינר.
+- נבדק בדפדפן: ב-Visits Log של כל אתר מופיעים רק ה-events שלו.
+- ה-repo: https://github.com/NAVEYADAI/matomo-demo (פרטי, ענף `main`).
+
+## המשך אפשרי
+- להשלים את יכולות `@datapunt/matomo-tracker-react`: site search, trackLink, heartbeat, ecommerce, `track`, `trackEvents` לפי `data-matomo-*` (להגביל לאלמנט השורש של המודול). `getTracker` לא קיים בספרייה המקורית.
+- בדיקות אוטומטיות לבידוד instances, CI, CODEOWNERS, פרסום ל-registry, החלפת `@your-org`.
+- להוסיף ל-README את שלב ה-`trusted_hosts`:
+  `docker compose exec matomo sed -i '/^\[General\]/a trusted_hosts[] = "localhost:8080"' config/config.ini.php`
+
+## כללי עבודה
+- כל שינוי ב-`packages/analytics/src` חייב לשמור על תאימות ל-`@datapunt/matomo-tracker-react` (`test/parity.test.ts`). סטייה מכוונת מסומנת שם ובמדריך.
+- באותו שינוי מעדכנים את `packages/analytics/docs/GUIDE.md`, ברמה שמתכנת חדש יבין, ואז `npm run docs:approve`.
+- לא מחלישים בדיקות כדי שיעברו.
+- Stop hook ב-`.claude/settings.json` מריץ `npm test` ו-`npm run build:lib` אחרי כל תשובה.
 
 ## שפה
 המשתמש כותב בעברית.

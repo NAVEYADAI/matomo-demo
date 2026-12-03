@@ -3,3 +3,4 @@ dist
 .__mf__temp
 .DS_Store
 *.zip
+.claude/settings.local.json
