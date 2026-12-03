@@ -7,7 +7,7 @@
 | apps/remote | מודול מיוצא, site 2 | http://localhost:5174 |
 | docker-compose.yml | Matomo 4.16.0 + MariaDB | http://localhost:8080 |
 
-נדרש: Docker, Node 20+. הסיסמאות ב-docker-compose מיועדות לפיתוח מקומי בלבד.
+נדרש: Docker, Node 20.19+. הסיסמאות ב-docker-compose מיועדות לפיתוח מקומי בלבד.
 
 ## 1. Matomo
     npm run matomo:up
@@ -39,8 +39,6 @@
 
 ## בדיקות אוטומטיות
     npm test
-
-נדרש Node בגרסה 22.22.2 ומעלה בסדרה 22, 24.15 ומעלה, או 26 (דרישה של vitest ו-jsdom).
 
 ## איפוס
     docker compose down -v
