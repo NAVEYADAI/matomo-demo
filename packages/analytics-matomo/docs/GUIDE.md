@@ -1,4 +1,4 @@
-# המדריך למתכנת חדש: `@your-org/analytics`
+# המדריך למתכנת חדש: `@your-org/analytics-matomo`
 
 המדריך מניח שלא עבדתם עם Matomo, ושאתם מכירים React רק בבסיס. קוראים לפי הסדר.
 
@@ -20,6 +20,8 @@
 
 אצלנו בדף אחד יכולות לרוץ כמה אפליקציות: **מארח** (host) ובתוכו **מודולים** (remote) שנטענים עם module federation. כל אחד צריך לדווח לאתר משלו ב-Matomo. הספרייה הרגילה מערבבת ביניהם, כי כולם משתמשים באותו משתנה גלובלי (`window._paq`). הספרייה שלנו נותנת לכל אחד אובייקט נפרד.
 
+ל-PostHog יש ספרייה נפרדת עם אותו ממשק: `packages/analytics-posthog`.
+
 ## 2. מילון מונחים
 
 | מונח | משמעות |
@@ -35,7 +37,7 @@
 
 ## 3. להריץ את הדוגמה
 ראו את `README.md` שבשורש הפרויקט. אחרי ההרצה פותחים את http://localhost:5173.
-הקוד לדוגמה: `apps/host/src/bootstrap.tsx` (מארח) ו-`apps/remote/src/Widget.tsx` (מודול).
+הקוד לדוגמה: `apps/host/src/bootstrap.tsx` (מארח) ו-`apps/remote/src/Widget.tsx` (מודול), ובכל אחד `src/analytics.ts` שיוצר את ה-instance ובוחר ספרייה לפי `VITE_ANALYTICS`.
 
 ## 4. להוסיף את הספרייה לאפליקציה שלכם
 
@@ -43,7 +45,7 @@
 הספרייה עדיין לא פורסמה ל-registry. בתוך ה-repo הזה, מוסיפים ל-`package.json` של האפליקציה (תחת `apps/`):
 
 ```json
-{ "dependencies": { "@your-org/analytics": "*" } }
+{ "dependencies": { "@your-org/analytics-matomo": "*" } }
 ```
 
 ואז מריצים בשורש `npm install` ו-`npm run build:lib`.
@@ -62,7 +64,7 @@ VITE_MATOMO_SITE_ID=1
 קובץ `src/analytics.ts`. חשוב: **מחוץ** לקומפוננטה, אחרת ייווצר instance חדש בכל רינדור.
 
 ```ts
-import { createAnalytics } from '@your-org/analytics';
+import { createAnalytics } from '@your-org/analytics-matomo';
 
 export const analytics = createAnalytics({
   url: import.meta.env.VITE_MATOMO_URL,
@@ -72,7 +74,7 @@ export const analytics = createAnalytics({
 
 ### שלב ד: עוטפים ב-Provider
 ```tsx
-import { AnalyticsProvider } from '@your-org/analytics';
+import { AnalyticsProvider } from '@your-org/analytics-matomo';
 import { analytics } from './analytics';
 
 export default function Root() {
@@ -89,7 +91,7 @@ export default function Root() {
 ### שלב ה: שולחים נתונים
 ```tsx
 import { useEffect } from 'react';
-import { useAnalytics } from '@your-org/analytics';
+import { useAnalytics } from '@your-org/analytics-matomo';
 
 function SaveScreen() {
   const { trackEvent, trackPageView } = useAnalytics();
@@ -225,7 +227,7 @@ analytics.withTracker((tracker) => tracker.setCookieDomain('*.example.com'));
 מסמנים אלמנטים במאפייני `data-matomo-*`, ומחברים את אלמנט השורש עם `useTrackEvents`:
 
 ```tsx
-import { useTrackEvents } from '@your-org/analytics';
+import { useTrackEvents } from '@your-org/analytics-matomo';
 
 function Toolbar() {
   const root = useTrackEvents();
@@ -288,7 +290,7 @@ function Toolbar() {
 ההשוואה נבדקת ב-`test/parity.test.ts` מול צילום מצב של קוד המקור. היא לא מריצה את הספרייה המקורית עצמה.
 
 ## 11. איך משנים את הספרייה
-1. משנים את הקוד ב-`src/`.
+1. משנים את הקוד ב-`src/`. ‏`src/core/` (הממשק, ה-Provider ומעקב הלחיצות) זהה גם ב-`packages/analytics-posthog`: שינוי שם מעתיקים לשתי הספריות, ופונקציה חדשה ממומשת בשתיהן.
 2. מוסיפים בדיקה: ב-`test/tracker.test.ts`, ואם זו פונקציה של הספרייה המקורית גם ב-`test/parity.test.ts`. פונקציה חדשה שאינה במקורית נרשמת שם ב-`EXTENSIONS`.
 3. מעדכנים את המדריך הזה.
 4. מריצים בשורש `npm run docs:approve`. זה אישור שקראתם את המדריך והוא תואם לקוד.

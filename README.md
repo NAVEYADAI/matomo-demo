@@ -2,7 +2,8 @@
 
 | תיקייה | מה זה | כתובת |
 |---|---|---|
-| packages/analytics | הספרייה | |
+| packages/analytics-matomo | הספרייה ל-Matomo | |
+| packages/analytics-posthog | הספרייה ל-PostHog | |
 | apps/host | אפליקציה מארחת, site 1 | http://localhost:5173 |
 | apps/remote | מודול מיוצא, site 2 | http://localhost:5174 |
 | docker-compose.yml | Matomo 4.16.0 + MariaDB | http://localhost:8080 |
@@ -36,6 +37,9 @@
 - חוסמי פרסומות עלולים לחסום את הבקשות.
 
 אחרי שינוי בקוד: לעצור ולהריץ שוב `npm start`.
+
+## PostHog
+`packages/analytics-posthog` היא ספרייה מקבילה עם אותו ממשק (`VITE_ANALYTICS=posthog` בקובצי `.env`). שרת PostHog לא כלול ב-compose, ראו `docs/POSTHOG.md`.
 
 ## בדיקות אוטומטיות
     npm test

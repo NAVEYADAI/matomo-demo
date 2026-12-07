@@ -1,6 +1,6 @@
 {
-  "name": "@your-org/analytics",
-  "version": "0.2.0",
+  "name": "@your-org/analytics-posthog",
+  "version": "0.1.0",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -20,11 +20,13 @@
     "docs:approve": "node scripts/fingerprint.mjs"
   },
   "peerDependencies": {
+    "posthog-js": ">=1.457.0",
     "react": ">=17"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
     "jsdom": "26.1.0",
+    "posthog-js": "1.457.11",
     "react": "19.3.1",
     "typescript": "5.9.3",
     "vite": "6.4.6",

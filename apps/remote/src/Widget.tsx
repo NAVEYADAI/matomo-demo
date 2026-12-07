@@ -1,16 +1,11 @@
-import { AnalyticsProvider, createAnalytics, useAnalytics, useTrackEvents } from '@your-org/analytics';
-
-const analytics = createAnalytics({
-  url: import.meta.env.VITE_MATOMO_URL,
-  siteId: Number(import.meta.env.VITE_MATOMO_SITE_ID),
-});
+import { AnalyticsProvider, analytics, provider, useAnalytics, useTrackEvents } from './analytics';
 
 function Content() {
   const { trackEvent } = useAnalytics();
   const root = useTrackEvents();
   return (
     <section ref={root} style={{ border: '2px dashed #888', padding: 16, marginTop: 16 }}>
-      <h2>מודול remote (site {import.meta.env.VITE_MATOMO_SITE_ID})</h2>
+      <h2>מודול remote ({provider}, remote)</h2>
       <button onClick={() => trackEvent({ category: 'Remote', action: 'click' })}>
         שליחת event מהמודול
       </button>

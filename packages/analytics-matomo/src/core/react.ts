@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { Analytics } from './tracker';
+import type { Analytics } from './types';
 
 const AnalyticsContext = createContext<Analytics | null>(null);
 

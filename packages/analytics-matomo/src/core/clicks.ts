@@ -1,4 +1,4 @@
-import type { EventParams } from './tracker';
+import type { EventParams } from './types';
 
 const ROOT = 'data-matomo-root';
 const CLICKABLE = '[data-matomo-event="click"]';

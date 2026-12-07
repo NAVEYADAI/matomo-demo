@@ -1,6 +1,8 @@
-# @your-org/analytics
+# @your-org/analytics-matomo
 
 כמה instances של Matomo באותו דף, בלי `window._paq`.
+
+ספרייה מקבילה ל-PostHog עם אותו ממשק: `@your-org/analytics-posthog`.
 
 מתחילים כאן: **[המדריך למתכנת חדש](docs/GUIDE.md)**.
 
@@ -10,7 +12,7 @@
 ## שימוש (מארח ומודולים, אותו דבר)
 
 ```tsx
-import { createAnalytics, AnalyticsProvider, useAnalytics } from '@your-org/analytics';
+import { createAnalytics, AnalyticsProvider, useAnalytics } from '@your-org/analytics-matomo';
 
 // פעם אחת, מחוץ לקומפוננטה
 const analytics = createAnalytics({

@@ -8,11 +8,11 @@
   "scripts": {
     "matomo:up": "docker compose up -d",
     "matomo:down": "docker compose down",
-    "build:lib": "npm run build -w @your-org/analytics",
+    "build:lib": "npm run build -w @your-org/analytics-matomo -w @your-org/analytics-posthog",
     "build": "npm run build:lib && npm run build -w remote && npm run build -w host",
     "start": "npm run build && concurrently -n remote,host \"npm run preview -w remote\" \"npm run preview -w host\"",
-    "test": "npm run test -w @your-org/analytics",
-    "docs:approve": "npm run docs:approve -w @your-org/analytics"
+    "test": "npm run test -w @your-org/analytics-matomo -w @your-org/analytics-posthog",
+    "docs:approve": "npm run docs:approve -w @your-org/analytics-matomo -w @your-org/analytics-posthog"
   },
   "devDependencies": {
     "concurrently": "9.2.5"
